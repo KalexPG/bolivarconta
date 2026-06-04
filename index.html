@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>BolívarConta - Contabilidad para emprendedores</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2E7D32">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>💰 BolívarConta</h1>
+            <button id="settingsBtn" aria-label="Configuración">⚙️</button>
+        </header>
+        <main>
+            <div class="balance-card">
+                <p>Saldo hoy</p>
+                <h2 id="balanceBs">0,00 Bs</h2>
+                <h3 id="balanceUsd">0,00 $</h3>
+            </div>
+            <div class="actions">
+                <button id="quickIncomeBtn" class="btn income">➕ Venta rápida</button>
+                <button id="quickExpenseBtn" class="btn expense">✏️ Gasto</button>
+            </div>
+            <div class="reports-link">
+                <button id="reportsBtn">📊 Ver reporte del mes</button>
+            </div>
+            <div class="transaction-list">
+                <h3>Últimas transacciones</h3>
+                <ul id="transactionList"></ul>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modales (diálogos sin librerías externas) -->
+    <dialog id="transactionModal">
+        <form method="dialog">
+            <h3>Nueva transacción</h3>
+            <label>Tipo:
+                <select id="txnType">
+                    <option value="income">Venta (ingreso)</option>
+                    <option value="expense">Gasto (egreso)</option>
+                </select>
+            </label>
+            <label>Monto (Bs.): <input type="number" id="txnAmount" step="any" required></label>
+            <label>Categoría: <input type="text" id="txnCategory" placeholder="ej. comida, transporte"></label>
+            <label>Descripción (opcional): <input type="text" id="txnDesc"></label>
+            <div class="modal-buttons">
+                <button type="submit" id="saveTxnBtn">Guardar</button>
+                <button type="button" id="cancelModalBtn">Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="settingsModal">
+        <form method="dialog">
+            <h3>Ajustes</h3>
+            <label>Tasa de cambio (Bs/$):
+                <input type="number" id="exchangeRate" step="0.01" required>
+                <button type="button" id="fetchRateBtn">Actualizar desde API</button>
+            </label>
+            <label>Fecha base para inflación: <input type="date" id="baseDate"></label>
+            <label>IPC en fecha base: <input type="number" id="baseIpc" step="any" value="100"></label>
+            <button type="submit" id="saveSettingsBtn">Guardar</button>
+        </form>
+    </dialog>
+
+    <dialog id="reportsModal">
+        <h3>Reporte del mes</h3>
+        <div id="reportContent"></div>
+        <button id="closeReportBtn">Cerrar</button>
+    </dialog>
+
+    <script src="app.js"></script>
+</body>
+</html>
